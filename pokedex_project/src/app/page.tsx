@@ -20,7 +20,21 @@ const [pokemons , setPokemons] = useState<PokemonItem[]>([]);
       setPokemons(data.results);
     })
   },[]);
-  return (<></>);
+  return (<>
+  <div>
+    {pokemons.map((pokemon) => {
+      const id = pokemon.url.split("/").filter(Boolean).pop();
+      const image_pokemon = 'https://raw.githubusercontent.com/pokeAPI/sprites/master/sprites/pokemon/${id}.png';
+
+      return (
+        <div key={id}>
+          <img src="{image_Pokemon}" alt={pokemon.name} />
+          <p>{pokemon.name}</p>
+        </div>
+      );
+    })}
+  </div>
+  </>);
 
 
 
