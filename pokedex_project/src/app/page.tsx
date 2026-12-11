@@ -1,6 +1,6 @@
 "use client";
-/* import Image from "next/image";
-import styles from "./page.module.css"; */
+/* import Image from "next/image"; */
+import styles from "./page.module.css";
 import { useEffect } from "react";
 import { useState } from "react";
 
@@ -21,7 +21,7 @@ const [pokemons , setPokemons] = useState<PokemonItem[]>([]);
     })
   },[]);
   return (<>
-  <div>
+  <div className={styles.pokelist}>
     {pokemons.map((pokemon) => {
       const id = pokemon.url.split("/").filter(Boolean).pop();
       const image_pokemon = 'https://raw.githubusercontent.com/pokeAPI/sprites/master/sprites/pokemon/${id}.png';
