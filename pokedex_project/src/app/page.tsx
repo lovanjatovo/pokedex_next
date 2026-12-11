@@ -12,7 +12,7 @@ interface PokemonItem {
 export default function Home() {
 
 const [loading , setLoading] = useState<boolean>(true); 
-
+const [search , setSearch] = useState<string>("");
 const [pokemons , setPokemons] = useState<PokemonItem[]>([]);
 
   useEffect(()=> {
@@ -39,6 +39,11 @@ const [pokemons , setPokemons] = useState<PokemonItem[]>([]);
     <p>Chargement des Pokemons...</p>
   ) : (
   <div className={styles.pokelist}>
+    <input type="text"
+    placeholder="Rechercher..."
+    value={search}
+    onChange={(o) => setSearch(o.target.value)}
+    className="pokeFinder" />
     {pokemons.map((pokemon) => {
       const id = pokemon.url.split("/").filter(Boolean).pop();
       const image_pokemon = 'https://raw.githubusercontent.com/pokeAPI/sprites/master/sprites/pokemon/${id}.png';
