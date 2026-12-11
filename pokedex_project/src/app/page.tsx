@@ -11,16 +11,33 @@ interface PokemonItem {
 
 export default function Home() {
 
+const [loading , setLoading] = useState<boolean>(true); 
+
 const [pokemons , setPokemons] = useState<PokemonItem[]>([]);
 
   useEffect(()=> {
     fetch("https://pokeapi.co/api/v2/pokemon?limit=100")
-    .then((response) => response.json())
+    .then((response) => {
+      if(!response.ok){
+        throw new Error('Erreur HTTP ${response.status}');
+      }
+      return response.json();
+    })
     .then((data) => {
       setPokemons(data.results);
     })
+    .catch((err) => {
+      console.error("Erreur lors du chargement : " , err);
+    })
+    .finally(() => {
+      setLoading(false);
+    });
   },[]);
+  
   return (<>
+  {loading ? (
+    <p>Chargement des Pokemons...</p>
+  ) : (
   <div className={styles.pokelist}>
     {pokemons.map((pokemon) => {
       const id = pokemon.url.split("/").filter(Boolean).pop();
@@ -33,7 +50,7 @@ const [pokemons , setPokemons] = useState<PokemonItem[]>([]);
         </div>
       );
     })}
-  </div>
+  </div>)}
   </>);
 
 
