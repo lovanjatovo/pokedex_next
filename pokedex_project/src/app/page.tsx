@@ -1,5 +1,7 @@
-"use client";
-/* import Image from "next/image"; */
+"use client" // toujours preciser , sinon c'rst un server component et on ne peut pas utiliser useState et useEffect
+
+// import Image from "next/image";
+
 import './page.module.css';
 import { useEffect } from "react";
 import { useState } from "react";
@@ -36,7 +38,7 @@ const [pokemons , setPokemons] = useState<PokemonItem[]>([]);
   
   return (<>
   {loading ? (
-    <p>Chargement des Pokemons...</p>
+    <p style={{ textAlign: "center", padding: "3vh" }}>Chargement des Pokemons...</p>
   ) : (
   <div className="pokelist">
     <input type="text"
