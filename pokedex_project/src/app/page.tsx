@@ -1,6 +1,6 @@
 "use client";
 /* import Image from "next/image"; */
-import styles from "./page.module.css";
+import './page.module.css';
 import { useEffect } from "react";
 import { useState } from "react";
 
@@ -38,7 +38,7 @@ const [pokemons , setPokemons] = useState<PokemonItem[]>([]);
   {loading ? (
     <p>Chargement des Pokemons...</p>
   ) : (
-  <div className={styles.pokelist}>
+  <div className="pokelist">
     <input type="text"
     placeholder="Rechercher..."
     value={search}
