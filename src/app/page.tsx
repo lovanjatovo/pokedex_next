@@ -1,8 +1,8 @@
-"use client" // toujours preciser , sinon c'rst un server component et on ne peut pas utiliser useState et useEffect
+"use client"; // toujours preciser , sinon c'rst un server component et on ne peut pas utiliser useState et useEffect
 
 // import Image from "next/image";
 
-import './page.module.css';
+import "./page.module.css";
 import { useEffect } from "react";
 import { useState } from "react";
 
@@ -12,64 +12,57 @@ interface PokemonItem {
 }
 
 export default function Home() {
+  const [search, setSearch] = useState<string>("");
+  const [pokemons, setPokemons] = useState<PokemonItem[]>([]);
 
-const [loading , setLoading] = useState<boolean>(true); 
-const [search , setSearch] = useState<string>("");
-const [pokemons , setPokemons] = useState<PokemonItem[]>([]);
-
-  useEffect(()=> {
+  useEffect(() => {
     fetch("https://pokeapi.co/api/v2/pokemon?limit=100")
-    .then((response) => {
-      if(!response.ok){
-        throw new Error('Erreur HTTP ${response.status}');
-      }
-      return response.json();
-    })
-    .then((data) => {
-      setPokemons(data.results);
-    })
-    .catch((err) => {
-      console.error("Erreur lors du chargement : " , err);
-    })
-    .finally(() => {
-      setLoading(false);
-    });
-  },[]);
-  
-  return (<>
-  {loading ? (
-    <p style={{ textAlign: "center", padding: "3vh" }}>Chargement des Pokemons...</p>
-  ) : (
-  <div className="pokelist">
-    <input type="text"
-    placeholder="Rechercher..."
-    value={search}
-    onChange={(o) => setSearch(o.target.value)}
-    className="pokeFinder" />
-    {pokemons.map((pokemon) => {
-      const id = pokemon.url.split("/").filter(Boolean).pop();
-      const image_pokemon = 'https://raw.githubusercontent.com/pokeAPI/sprites/master/sprites/pokemon/${id}.png';
+      .then((response) => {
+        if (!response.ok) {
+          throw new Error("Erreur HTTP ${response.status}");
+        }
+        return response.json();
+      })
+      .then((data) => {
+        setPokemons(data.results);
+      })
+      .catch((err) => {
+        console.error("Erreur lors du chargement : ", err);
+      })
+      .finally(() => {
+        setLoading(false);
+      });
+  }, []);
 
-      return (
-        <div key={id}>
-          <img src="{image_Pokemon}" alt={pokemon.name} />
-          <p>{pokemon.name}</p>
+  return (
+    <>
+      <suspense>
+        <div className="pokelist">
+          <input
+            type="text"
+            placeholder="Rechercher..."
+            value={search}
+            onChange={(o) => setSearch(o.target.value)}
+            className="pokeFinder"
+          />
+          {pokemons.map((pokemon) => {
+            const id = pokemon.url.split("/").filter(Boolean).pop();
+            const image_pokemon =
+              "https://raw.githubusercontent.com/pokeAPI/sprites/master/sprites/pokemon/${id}.png";
+
+            return (
+              <div key={id}>
+                <img src="{image_Pokemon}" alt={pokemon.name} />
+                <p>{pokemon.name}</p>
+              </div>
+            );
+          })}
         </div>
-      );
-    })}
-  </div>)}
-  </>);
+      <suspense/>
+    </>
+  );
 
-
-
-
-
-
-
-
-
-
-    /* <div className={styles.page}>
+  /* <div className={styles.page}>
       <main className={styles.main}>
         <Image
           className={styles.logo}
