@@ -1,10 +1,8 @@
 "use client"; // toujours preciser , sinon c'rst un server component et on ne peut pas utiliser useState et useEffect
 
-// import Image from "next/image";
 
 import styles from "./page.module.css";
-import { useEffect } from "react";
-import { useState } from "react";
+import { useEffect , useState } from "react";
 
 interface PokemonItem {
   name: string;
@@ -44,11 +42,11 @@ export default function Home() {
           {pokemons.map((pokemon) => {
             const id = pokemon.url.split("/").filter(Boolean).pop();
             const image_pokemon =
-              "https://raw.githubusercontent.com/pokeAPI/sprites/master/sprites/pokemon/${id}.png";
+              `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${id}.png`;
 
             return (
               <div key={id}>
-                <img src="{image_Pokemon}" alt={pokemon.name} />
+                <img src={image_pokemon} alt={pokemon.name} />
                 <p>{pokemon.name}</p>
               </div>
             );
