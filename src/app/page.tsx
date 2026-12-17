@@ -2,7 +2,7 @@
 
 // import Image from "next/image";
 
-import "./page.module.css";
+import styles from "./page.module.css";
 import { useEffect } from "react";
 import { useState } from "react";
 
@@ -28,22 +28,18 @@ export default function Home() {
       })
       .catch((err) => {
         console.error("Erreur lors du chargement : ", err);
-      })
-      .finally(() => {
-        setLoading(false);
       });
   }, []);
 
   return (
     <>
-      <suspense>
-        <div className="pokelist">
+        <div className={styles.pokelist}>
           <input
             type="text"
             placeholder="Rechercher..."
             value={search}
             onChange={(o) => setSearch(o.target.value)}
-            className="pokeFinder"
+            className={styles.pokeFinder}
           />
           {pokemons.map((pokemon) => {
             const id = pokemon.url.split("/").filter(Boolean).pop();
@@ -58,7 +54,6 @@ export default function Home() {
             );
           })}
         </div>
-      <suspense/>
     </>
   );
 
