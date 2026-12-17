@@ -45,7 +45,7 @@ export default function Home() {
               `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${id}.png`;
 
             return (
-              <div key={id}>
+              <div style={{border: "solid 2px white" , padding: "1vh" , borderRadius: "32px" , boxSizing: "border-box" , boxShadow: "0 0 10px rgba(255, 255, 255, 0.5)" , width: "100%"}} key={id}>
                 <img src={image_pokemon} alt={pokemon.name} style={{ width: "100%", height: "auto" }} />
                 <p style={{ textAlign: "center" , fontFamily: "cursive" , fontSize: "4vh"}}>{pokemon.name}</p>
               </div>
