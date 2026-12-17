@@ -46,8 +46,8 @@ export default function Home() {
 
             return (
               <div key={id}>
-                <img src={image_pokemon} alt={pokemon.name} />
-                <p>{pokemon.name}</p>
+                <img src={image_pokemon} alt={pokemon.name} style={{ width: "100%", height: "auto" }} />
+                <p style={{ textAlign: "center" , fontFamily: "cursive" , fontSize: "4vh"}}>{pokemon.name}</p>
               </div>
             );
           })}

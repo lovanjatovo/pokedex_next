@@ -1,7 +1,30 @@
 .pokelist {
+    margin-top: 12vh;
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: 2vh;
+    margin-left: 8vh;
+}
+
+.pokeFinder {
+    display: flex;
+    justify-content: baseline;
+    width: 40vh;
+    height: 4vh;
+    padding: 4vh;
+    border: solid 1px white;
+    border-radius: 120px;
+    position: fixed;
+    top: 3vh;
+    left: 40%;
+    background-color: #ffffff38;
+}
+
+.pokeFinder::placeholder {
+    font-size: 3vh;
+    font-family: cursive;
+    color: white;
+    text-align: center;
 }
 
 
