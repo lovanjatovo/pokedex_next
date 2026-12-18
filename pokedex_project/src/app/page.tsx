@@ -42,9 +42,9 @@ const [pokemons , setPokemons] = useState<PokemonItem[]>([]);
       const image_pokemon = `https://raw.githubusercontent.com/pokeAPI/sprites/master/sprites/pokemon/${id}.png`;
 
       return (
-        <div key={id}>
-          <img src={image_pokemon} alt={pokemon.name} />
-          <p>{pokemon.name}</p>
+        <div style={{ border: "solid 1px white" , padding: "10px" , width: "auto" , height: "100%" , borderRadius: "10px" , boxShadow: "0 0 10px rgba(255, 255, 255, 0.5)" }} key={id}>
+          <img style={{ margin: "0 auto" , display: "block" }} src={image_pokemon} alt={pokemon.name} />
+          <p style={{ textAlign: "center" , margin: "0" }}>{pokemon.name}</p>
         </div>
       );
     })}
