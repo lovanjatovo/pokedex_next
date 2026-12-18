@@ -23,8 +23,18 @@ interface PokemonInfos {
     }
 }
 
+types: { type: { name: string } []};
+abilities: { ability: { name: string } }[];
+stats: {base_stat: number; stat: { name: string } }[];
+
+export default function PokemonList({ pokemons: PokemonItem[] }){
+
 const [search , setSearch] = useState<string>("");
-const [pokemons , setPokemons] = useState<PokemonItem[]>([]);
+const [selectedPokemon , setSelectedPokemon] = useState<PokemonInfos | null>(null);
+
+const fileteredPokemons = pokemons.filter((pokemon) => {
+    pokemon.name.toLowerCase().includes(search.toLowerCase())
+});
   
   return (<>
   <div className={style.pokelist}>
@@ -52,3 +62,5 @@ const [pokemons , setPokemons] = useState<PokemonItem[]>([]);
     })}
   </div>
   </>);
+
+}
