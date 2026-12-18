@@ -1,8 +1,7 @@
 "use client" // toujours preciser , sinon c'rst un server component et on ne peut pas utiliser useState et useEffect
 
 // import Image from "next/image";
-
-import style from "page_nodule.css"
+import style from "./page.module.css";
 import { useEffect , useState } from "react";
 
 interface PokemonItem {
@@ -32,12 +31,12 @@ const [pokemons , setPokemons] = useState<PokemonItem[]>([]);
   },[]);
   
   return (<>
-  <div className="pokelist">
+  <div className={style.pokelist}>
     <input type="text"
     placeholder="Rechercher..."
     value={search}
     onChange={(o) => setSearch(o.target.value)}
-    className="pokeFinder" />
+    className={style.pokeFinder} />
     {pokemons.map((pokemon) => {
       const id = pokemon.url.split("/").filter(Boolean).pop();
       const image_pokemon = `https://raw.githubusercontent.com/pokeAPI/sprites/master/sprites/pokemon/${id}.png`;
