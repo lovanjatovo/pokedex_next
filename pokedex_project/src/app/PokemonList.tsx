@@ -36,13 +36,71 @@ const fileteredPokemons = pokemons.filter((pokemon) => {
     pokemon.name.toLowerCase().includes(search.toLowerCase())
 });
   
-  return (<>
-  <div className={style.pokelist}>
-    <input type="text"
-    placeholder="Rechercher..."
-    value={search}
-    onChange={(o) => setSearch(o.target.value)}
-    className={style.pokeFinder} />
+const selectPokemon = async (url: string) => {
+    try{
+        const response = await fetch(url);
+        if(!response.ok){
+            throw new Error('Erreur HTTP ${response.status}');
+        }
+        const data: PokemonInfos = await response.json();
+        setSelectedPokemon(data);
+    }catch (err){
+        console.error("Erreur lors du chargement des details : " , err);
+    }
+};
+
+return (
+    <div className={style.pokelist}>
+      <input
+        type="text"
+        placeholder="Rechercher..."
+        value={search}
+        onChange={(e) => setSearch(e.target.value)}
+        className={style.pokeFinder}
+      />
+
+      {selectedPokemon && (
+        <div className={style.pokemon}>
+          <img
+            style={{ margin: "0 auto", display: "block" }}
+            src={
+              selectedPokemon.sprites.other?.["official_artwork"]?.front_default ||
+              selectedPokemon.sprites.front_default
+            }
+            alt={selectedPokemon.name}
+            width={180}
+          />
+          <p className={style.pokemonName}>{selectedPokemon.name.toUpperCase()}</p>
+
+          <div className={style.definition}>
+            <p>
+              <strong>Types :</strong>{" "}
+              {selectedPokemon.types.map((t) => t.type.name).join(", ")}
+            </p>
+            <p>
+              <strong>Taille :</strong> {selectedPokemon.height / 10} m
+            </p>
+            <p>
+              <strong>Poids :</strong> {selectedPokemon.weight / 10} kg
+            </p>
+            <p>
+              <strong>Talents :</strong>{" "}
+              {selectedPokemon.abilities.map((a) => a.ability.name).join(", ")}
+            </p>
+            <div>
+              <strong>Statistiques :</strong>
+              <ul>
+                {selectedPokemon.stats.map((s) => (
+                  <li key={s.stat.name}>
+                    {s.stat.name} : {s.base_stat}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </div>
+      )}
+
     {pokemons.map((pokemon) => {
       const id = pokemon.url.split("/").filter(Boolean).pop();
       const image_pokemon = `https://raw.githubusercontent.com/pokeAPI/sprites/master/sprites/pokemon/${id}.png`;
