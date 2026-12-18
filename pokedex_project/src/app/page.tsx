@@ -45,7 +45,12 @@ const [pokemons , setPokemons] = useState<PokemonItem[]>([]);
         <div className={style.card} style={{ border: "solid 1px white" , padding: "10px" , width: "auto" , height: "100%" , borderRadius: "10px" , boxShadow: "0 0 2px rgba(255, 255, 255, 0.5)" }} 
         key={id}>
           <img style={{ margin: "0 auto" , display: "block" }} src={image_pokemon} alt={pokemon.name} />
-          <p style={{ textAlign: "center" , margin: "0" }}>{pokemon.name}</p>
+          <p className={style.pokemonName}>{pokemon.name}</p>
+        </div>
+        <div className={style.pokemon}>
+          <img style={{ margin: "0 auto" , display: "block" }} src={image_pokemon} alt={pokemon.name} />
+          <p className={style.pokemonName}>{pokemon.name}</p>
+          <h1 className={style.definition}></h1>
         </div>
       );
     })}
