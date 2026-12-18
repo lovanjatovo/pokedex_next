@@ -1,67 +1,17 @@
-"use client" // toujours preciser , sinon c'rst un server component et on ne peut pas utiliser useState et useEffect
+import PokemonList, { PokemonItem } from "./PokemonList";
 
-import style from "./page.module.css";
-import { useEffect , useState } from "react";
+export default async function Home() {
 
-interface PokemonItem {
-  name: string;
-  url: string;
+const response = await fetch("https://pokeapi.co/api/v2/pokemon?limit=100");
+
+if(!response.ok){
+throw new Error('Erreur HTTP ${response.status}');
 }
 
-export default function Home() {
+const data = await response.json();
+const pokemons: PokemonItem[] = data.results;
 
-const [search , setSearch] = useState<string>("");
-const [pokemons , setPokemons] = useState<PokemonItem[]>([]);
-
-  useEffect(()=> {
-    fetch("https://pokeapi.co/api/v2/pokemon?limit=100")
-    .then((response) => {
-      if(!response.ok){
-        throw new Error('Erreur HTTP ${response.status}');
-      }
-      return response.json();
-    })
-    .then((data) => {
-      setPokemons(data.results);
-    })
-    .catch((err) => {
-      console.error("Erreur lors du chargement : " , err);
-    })
-  },[]);
-  
-  return (<>
-  <div className={style.pokelist}>
-    <input type="text"
-    placeholder="Rechercher..."
-    value={search}
-    onChange={(o) => setSearch(o.target.value)}
-    className={style.pokeFinder} />
-    {pokemons.map((pokemon) => {
-      const id = pokemon.url.split("/").filter(Boolean).pop();
-      const image_pokemon = `https://raw.githubusercontent.com/pokeAPI/sprites/master/sprites/pokemon/${id}.png`;
-
-      return (
-        <div className={style.card} style={{ border: "solid 1px white" , padding: "10px" , width: "auto" , height: "100%" , borderRadius: "10px" , boxShadow: "0 0 2px rgba(255, 255, 255, 0.5)" }} 
-        key={id}>
-          <img style={{ margin: "0 auto" , display: "block" }} src={image_pokemon} alt={pokemon.name} />
-          <p className={style.pokemonName}>{pokemon.name}</p>
-        </div>
-        <div className={style.pokemon}>
-          <img style={{ margin: "0 auto" , display: "block" }} src={image_pokemon} alt={pokemon.name} />
-          <p className={style.pokemonName}>{pokemon.name}</p>
-          <h1 className={style.definition}></h1>
-        </div>
-      );
-    })}
-  </div>
-  </>);
-
-
-
-
-
-
-
+return <PokemonList pokemons={pokemons} />
 
 
 
