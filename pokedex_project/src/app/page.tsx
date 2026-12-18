@@ -1,6 +1,5 @@
 "use client" // toujours preciser , sinon c'rst un server component et on ne peut pas utiliser useState et useEffect
 
-// import Image from "next/image";
 import style from "./page.module.css";
 import { useEffect , useState } from "react";
 
