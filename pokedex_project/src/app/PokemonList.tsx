@@ -32,7 +32,7 @@ export default function PokemonList({ pokemons: PokemonItem[] }){
 const [search , setSearch] = useState<string>("");
 const [selectedPokemon , setSelectedPokemon] = useState<PokemonInfos | null>(null);
 
-const fileteredPokemons = pokemons.filter((pokemon) => {
+const filteredPokemons = pokemons.filter((pokemon) => {
     pokemon.name.toLowerCase().includes(search.toLowerCase())
 });
   
@@ -101,24 +101,34 @@ return (
         </div>
       )}
 
-    {pokemons.map((pokemon) => {
-      const id = pokemon.url.split("/").filter(Boolean).pop();
-      const image_pokemon = `https://raw.githubusercontent.com/pokeAPI/sprites/master/sprites/pokemon/${id}.png`;
+      {filteredPokemons.map((pokemon) => {
+        const id = pokemon.url.split("/").filter(Boolean).pop();
+        const image_pokemon = `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${id}.png`;
 
-      return (
-        <div className={style.card} style={{ border: "solid 1px white" , padding: "10px" , width: "auto" , height: "100%" , borderRadius: "10px" , boxShadow: "0 0 2px rgba(255, 255, 255, 0.5)" }} 
-        key={id}>
-          <img style={{ margin: "0 auto" , display: "block" }} src={image_pokemon} alt={pokemon.name} />
-          <p className={style.pokemonName}>{pokemon.name}</p>
-        </div>
-        <div className={style.pokemon}>
-          <img style={{ margin: "0 auto" , display: "block" }} src={image_pokemon} alt={pokemon.name} />
-          <p className={style.pokemonName}>{pokemon.name}</p>
-          <h1 className={style.definition}></h1>
-        </div>
-      );
-    })}
-  </div>
-  </>);
-
+        return (
+          <div
+            className={style.card}
+            key={id}
+            onClick={() => selectPokemon(pokemon.url)}
+            style={{
+              border: "solid 1px white",
+              padding: "10px",
+              width: "auto",
+              height: "100%",
+              borderRadius: "10px",
+              boxShadow: "0 0 2px rgba(255, 255, 255, 0.5)",
+              cursor: "pointer",
+            }}
+          >
+            <img
+              style={{ margin: "0 auto", display: "block" }}
+              src={image_pokemon}
+              alt={pokemon.name}
+            />
+            <p className={style.pokemonName}>{pokemon.name}</p>
+          </div>
+        );
+      })}
+    </div>
+  );
 }
