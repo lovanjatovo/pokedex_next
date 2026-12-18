@@ -2,9 +2,8 @@
 
 // import Image from "next/image";
 
-import './page.module.css';
-import { useEffect } from "react";
-import { useState } from "react";
+import style from "page_nodule.css"
+import { useEffect , useState } from "react";
 
 interface PokemonItem {
   name: string;
@@ -13,7 +12,6 @@ interface PokemonItem {
 
 export default function Home() {
 
-const [loading , setLoading] = useState<boolean>(true); 
 const [search , setSearch] = useState<string>("");
 const [pokemons , setPokemons] = useState<PokemonItem[]>([]);
 
@@ -31,15 +29,9 @@ const [pokemons , setPokemons] = useState<PokemonItem[]>([]);
     .catch((err) => {
       console.error("Erreur lors du chargement : " , err);
     })
-    .finally(() => {
-      setLoading(false);
-    });
   },[]);
   
   return (<>
-  {loading ? (
-    <p style={{ textAlign: "center", padding: "3vh" }}>Chargement des Pokemons...</p>
-  ) : (
   <div className="pokelist">
     <input type="text"
     placeholder="Rechercher..."
@@ -48,16 +40,16 @@ const [pokemons , setPokemons] = useState<PokemonItem[]>([]);
     className="pokeFinder" />
     {pokemons.map((pokemon) => {
       const id = pokemon.url.split("/").filter(Boolean).pop();
-      const image_pokemon = 'https://raw.githubusercontent.com/pokeAPI/sprites/master/sprites/pokemon/${id}.png';
+      const image_pokemon = `https://raw.githubusercontent.com/pokeAPI/sprites/master/sprites/pokemon/${id}.png`;
 
       return (
         <div key={id}>
-          <img src="{image_Pokemon}" alt={pokemon.name} />
+          <img src={image_pokemon} alt={pokemon.name} />
           <p>{pokemon.name}</p>
         </div>
       );
     })}
-  </div>)}
+  </div>
   </>);
 
 
