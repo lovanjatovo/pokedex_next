@@ -1,55 +1,57 @@
-"use client" // toujours preciser , sinon c'rst un server component et on ne peut pas utiliser useState et useEffect
+"use client"; // Toujours préciser, sinon c'est un Server Component
 
 import { useState } from "react";
 import style from "./page.module.css";
 
-interface PokemonItem {
+export interface PokemonItem {
   name: string;
   url: string;
 }
 
 interface PokemonInfos {
-    id: number;
-    name: string;
-    height: number;
-    weight: number;
-    sprites: {
+  id: number;
+  name: string;
+  height: number;
+  weight: number;
+  sprites: {
+    front_default: string;
+    other?: {
+      official_artwork?: {
         front_default: string;
-        other?: {
-            "official_artwork"?: {
-                front_degault: string;
-            }
-        }
-    }
+      };
+    };
+  };
+  types: { type: { name: string } }[];
+  abilities: { ability: { name: string } }[];
+  stats: { base_stat: number; stat: { name: string } }[];
 }
 
-types: { type: { name: string } []};
-abilities: { ability: { name: string } }[];
-stats: {base_stat: number; stat: { name: string } }[];
+interface PokemonListProps {
+  pokemons: PokemonItem[];
+}
 
-export default function PokemonList({ pokemons: PokemonItem[] }){
+export default function PokemonList({ pokemons }: PokemonListProps) {
+  const [search, setSearch] = useState<string>("");
+  const [selectedPokemon, setSelectedPokemon] = useState<PokemonInfos | null>(null);
 
-const [search , setSearch] = useState<string>("");
-const [selectedPokemon , setSelectedPokemon] = useState<PokemonInfos | null>(null);
-
-const filteredPokemons = pokemons.filter((pokemon) => {
+  const filteredPokemons = pokemons.filter((pokemon) =>
     pokemon.name.toLowerCase().includes(search.toLowerCase())
-});
-  
-const selectPokemon = async (url: string) => {
-    try{
-        const response = await fetch(url);
-        if(!response.ok){
-            throw new Error('Erreur HTTP ${response.status}');
-        }
-        const data: PokemonInfos = await response.json();
-        setSelectedPokemon(data);
-    }catch (err){
-        console.error("Erreur lors du chargement des details : " , err);
-    }
-};
+  );
 
-return (
+  const selectPokemon = async (url: string) => {
+    try {
+      const response = await fetch(url);
+      if (!response.ok) {
+        throw new Error(`Erreur HTTP ${response.status}`);
+      }
+      const data: PokemonInfos = await response.json();
+      setSelectedPokemon(data);
+    } catch (err) {
+      console.error("Erreur lors du chargement des details : ", err);
+    }
+  };
+
+  return (
     <div className={style.pokelist}>
       <input
         type="text"
@@ -64,7 +66,7 @@ return (
           <img
             style={{ margin: "0 auto", display: "block" }}
             src={
-              selectedPokemon.sprites.other?.["official_artwork"]?.front_default ||
+              selectedPokemon.sprites.other?.official_artwork?.front_default ||
               selectedPokemon.sprites.front_default
             }
             alt={selectedPokemon.name}
@@ -103,7 +105,7 @@ return (
 
       {filteredPokemons.map((pokemon) => {
         const id = pokemon.url.split("/").filter(Boolean).pop();
-        const image_pokemon = `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${id}.png`;
+        const imagePokemon = `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${id}.png`;
 
         return (
           <div
@@ -122,7 +124,7 @@ return (
           >
             <img
               style={{ margin: "0 auto", display: "block" }}
-              src={image_pokemon}
+              src={imagePokemon}
               alt={pokemon.name}
             />
             <p className={style.pokemonName}>{pokemon.name}</p>
