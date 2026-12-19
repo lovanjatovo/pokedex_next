@@ -15,7 +15,7 @@
     height: 3vh;
     position: fixed;
     top: 0.1vh;
-    left: 25%;
+    right: 15%;
     padding: 4vh;
     width: 70vh;
     border-radius: 120px;
@@ -23,6 +23,7 @@
     background-color: #ffffff3b;
     border: solid 1px transparent;
     transition: 200ms;
+    z-index: 2;
 }
 
 .pokeFinder:hover {
@@ -47,13 +48,18 @@
 }
 
 .pokemon {
+    position: fixed;
+    top: 0;
     display: block;
     overflow: hidden;
     padding: 2vh;
-    width: 80%;
+    width: 40%;
     justify-content: center;
     height: auto;
     border: solid #ffffff 2px;
+    background-color: rgba(0, 0, 0, 0.774);
+    border-radius: 30px;
+    z-index: 1;
 }
 
 .pokemonName {
